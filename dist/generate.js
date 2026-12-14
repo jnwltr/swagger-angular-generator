@@ -17,8 +17,9 @@ const utils_1 = require("./utils");
  * @param unwrapSingleParamMethods controls if the single param methods should be generated
  * @param swaggerUrlPath the path where the swagger ui definition can be found
  * @param omitVersion shouldn't generate API version info to generated files
+ * @param generateForms decides if form services and their helpers should be generated
  */
-function generate(src = conf.apiFile, dest = conf.outDir, generateStore = true, unwrapSingleParamMethods = false, swaggerUrlPath = conf.swaggerUrlPath, omitVersion = false) {
+function generate(src = conf.apiFile, dest = conf.outDir, generateStore = true, unwrapSingleParamMethods = false, swaggerUrlPath = conf.swaggerUrlPath, omitVersion = false, generateForms = true) {
     let schema;
     try {
         const content = fs.readFileSync(src);
@@ -40,22 +41,24 @@ function generate(src = conf.apiFile, dest = conf.outDir, generateStore = true, 
     }
     else
         schema.basePath = '';
-    recreateDirectories(dest);
+    recreateDirectories(dest, generateForms);
     const header = (0, utils_1.processHeader)(schema, omitVersion);
-    const config = { header, dest, generateStore, unwrapSingleParamMethods };
-    generateCommon(path.join(dest, conf.commonDir));
+    const config = { header, dest, generateStore, unwrapSingleParamMethods, generateForms };
+    if (generateForms)
+        generateCommon(path.join(dest, conf.commonDir));
     if (!fs.existsSync(dest))
         fs.mkdirSync(dest);
     const definitions = (0, definitions_1.processDefinitions)(schema.definitions, config);
     (0, process_paths_1.processPaths)(schema.paths, `http://${schema.host}${swaggerUrlPath}${conf.swaggerFile}`, config, definitions, schema.basePath);
 }
 exports.generate = generate;
-function recreateDirectories(dest) {
+function recreateDirectories(dest, generateForms) {
     (0, utils_1.emptyDir)(path.join(dest, conf.commonDir), true);
     (0, utils_1.emptyDir)(path.join(dest, conf.defsDir), true);
     (0, utils_1.emptyDir)(path.join(dest, conf.apiDir), true);
     (0, utils_1.emptyDir)(path.join(dest, conf.storeDir), true);
-    (0, utils_1.createDir)(path.join(dest, conf.commonDir));
+    if (generateForms)
+        (0, utils_1.createDir)(path.join(dest, conf.commonDir));
     (0, utils_1.createDir)(path.join(dest, conf.defsDir));
     (0, utils_1.createDir)(path.join(dest, conf.apiDir));
     (0, utils_1.createDir)(path.join(dest, conf.storeDir));

@@ -29,6 +29,7 @@ Generate minimalistic TypeScript API layer for Angular with full type reflection
 `-s`, `--src` - source directory
 `-d`, `--dest` - destination directory, default: `src/api`
 `--no-store` - do not generate the ngrx modules
+`--no-forms` - do not generate the form services, `forms-shared.module.ts` and the form helpers in `common/` (`formArrayExtended.ts`, `formMap.ts`, `utils.ts`); the ngrx modules then import nothing from `@angular/forms`
 `-u, --swagger-URL-path` - swagger URL path, where the swagger ui documentation can be found; default: `/swagger`, i.e. the resulting address would be `http://example/swagger`
 `-o, --omit-version` - disables API version information to be generated in comments for each file
 
@@ -61,7 +62,7 @@ The resulting API layer contains the following structure in the destination dire
 
 1. `controllers` directory stores services containing all API methods devided by controllers
 1. `defs` directory stores all response interfaces and enums
-1. `store` directory has modules, which contain associated form service and NGRX actions, reducers and effects
+1. `store` directory has modules, which contain associated form service (unless `--no-forms`) and NGRX actions, reducers and effects
 1. `model.ts` file reexports all of them together for a simple access
 
 When updating your code for new backend version, we recommend you to follow these steps:
