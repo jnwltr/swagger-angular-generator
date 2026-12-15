@@ -12,7 +12,7 @@ export function createModule(config: Config, name: string, actionClassNameBase: 
   content += `import {${name}Service} from '../../../controllers/${name}';\n`;
 
   // TODO! use or remove
-  content += `import {FormsSharedModule} from '../../forms-shared.module';\n`;
+  if (config.generateForms) content += `import {FormsSharedModule} from '../../forms-shared.module';\n`;
   if (addForm) content += `import {${className}FormService} from './${simpleName}.service';\n`;
   content += `\n`;
 
@@ -24,7 +24,7 @@ export function createModule(config: Config, name: string, actionClassNameBase: 
   content += indent('imports: [\n');
 
   // TODO! use or remove
-  content += indent('FormsSharedModule,\n', 2);
+  if (config.generateForms) content += indent('FormsSharedModule,\n', 2);
 
   content += indent(`NgrxStoreModule.forFeature(selectorName, ${actionClassNameBase}Reducer),\n`, 2);
   content += indent(`NgrxEffectsModule.forFeature([${actionClassNameBase}Effects]),\n`, 2);

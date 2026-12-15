@@ -29,7 +29,7 @@ function createForms(config, name, processedMethods, definitions) {
         });
         const actionClassNameBase = (0, generate_http_actions_1.getActionClassNameBase)(simpleName);
         const className = (0, generate_http_actions_1.getClassName)(simpleName);
-        const generateForms = formParams.length >= 1;
+        const generateForms = config.generateForms && formParams.length >= 1;
         if (generateForms) {
             // component.ts
             (0, generate_form_service_1.generateFormService)(config, name, formParams, definitions, simpleName, formSubDirName, className);
@@ -45,7 +45,8 @@ function createForms(config, name, processedMethods, definitions) {
             // effects.ts
             (0, generate_http_effects_1.generateHttpEffects)(config, name, simpleName, actionClassNameBase, formSubDirName, formParams);
             // form-shared-module.ts
-            (0, shared_module_1.createSharedModule)(config);
+            if (config.generateForms)
+                (0, shared_module_1.createSharedModule)(config);
             // module.ts
             (0, process_module_1.createModule)(config, name, actionClassNameBase, formSubDirName, simpleName, className, generateForms);
         }

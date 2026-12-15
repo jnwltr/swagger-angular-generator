@@ -7,6 +7,7 @@ program
   .option('-s, --src <source>', `Source directory, default: ${conf.apiFile}`)
   .option('-d, --dest <destination>', `Destination directory, default: ${conf.outDir}`)
   .option('--no-store', 'Do not generate store')
+  .option('--no-forms', 'Do not generate form services')
   .option('-w, --unwrap-single-param-methods',
     'Controller methods with a single parameter get a method_() where the parameter object is unwrapped')
   /* tslint:disable-next-line:max-line-length */
@@ -22,4 +23,5 @@ generate(options.src,
   options.store,
   options.unwrapSingleParamMethods,
   options.swaggerUrlPath,
-  options.omitVersion);
+  options.omitVersion,
+  options.forms);

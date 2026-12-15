@@ -36,7 +36,7 @@ export function createForms(config: Config, name: string, processedMethods: Meth
 
     const actionClassNameBase = getActionClassNameBase(simpleName);
     const className = getClassName(simpleName);
-    const generateForms = formParams.length >= 1;
+    const generateForms = config.generateForms && formParams.length >= 1;
 
     if (generateForms) {
       // component.ts
@@ -55,7 +55,7 @@ export function createForms(config: Config, name: string, processedMethods: Meth
       // effects.ts
       generateHttpEffects(config, name, simpleName, actionClassNameBase, formSubDirName, formParams);
       // form-shared-module.ts
-      createSharedModule(config);
+      if (config.generateForms) createSharedModule(config);
       // module.ts
       createModule(config, name, actionClassNameBase, formSubDirName, simpleName, className, generateForms);
     }
